@@ -1,0 +1,6 @@
+{
+  "name": "Clash Arena",
+  "description": "Admin-controlled Free Fire competitive custom match community app with 1V1, 2V2, 3V3, 4V4 modes, live spectator viewing, rankings, clips, and full admin dashboard.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

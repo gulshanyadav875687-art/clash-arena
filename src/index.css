@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-chakra: 'Chakra Petch', sans-serif;
+    --font-teko: 'Teko', sans-serif;
+    --font-outfit: 'Outfit', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-outfit);
+    background-color: #050505;
+    color: #ffffff;
+  }
+}
+
+.font-teko {
+  font-family: 'Teko', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-chakra {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Bento Grid Theme Colors & Card Styles */
+.bento-card {
+  background-color: #121212;
+  border-radius: 1.5rem; /* rounded-3xl */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bento-card-hover {
+  transition: all 0.2s ease-in-out;
+}
+.bento-card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: #161616;
+}
+
+.bento-hero {
+  background: linear-gradient(135deg, #141414 0%, #0a0a0a 100%);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 25px 50px -12px rgba(185, 28, 28, 0.15);
+}
+
+.bento-tile-sub {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+}
+
+/* Gaming Neon Glows */
+.glow-red {
+  box-shadow: 0 0 25px -3px rgba(255, 0, 0, 0.45), 0 0 10px -2px rgba(239, 68, 68, 0.3);
+}
+
+.glow-red-lg {
+  box-shadow: 0 0 35px 0 rgba(255, 0, 0, 0.6), 0 0 15px 0 rgba(220, 38, 38, 0.4);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px -3px rgba(242, 125, 38, 0.45);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 16px rgba(255, 0, 0, 0.7), 0 0 32px rgba(220, 38, 38, 0.5);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF0000;
+}
+
+.glass-panel {
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
