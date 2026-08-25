@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { App as CapApp } from '@capacitor/app';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { ClashArenaStorageService } from '../services/firebaseService';
 import { subscribeToFirebaseAuth } from '../services/firebaseConfig';
 import {
@@ -240,6 +242,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             winRate: foundRank.winRate,
             winStreak: foundRank.winStreak || 1,
             badges: [],
+            createdAt: new Date().toISOString(),
             modeStats: {
               '1V1': { rating: foundRank.rating, matches: foundRank.matchesPlayed, wins: foundRank.wins, losses: 0, winRate: foundRank.winRate, bestStreak: 1 },
               '2V2': { rating: 1500, matches: 0, wins: 0, losses: 0, winRate: 0, bestStreak: 0 },
@@ -269,6 +272,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               winRate: 100,
               winStreak: 1,
               badges: [],
+              createdAt: new Date().toISOString(),
               modeStats: {
                 '1V1': { rating: 1500, matches: 1, wins: 1, losses: 0, winRate: 100, bestStreak: 1 },
                 '2V2': { rating: 1500, matches: 0, wins: 0, losses: 0, winRate: 0, bestStreak: 0 },
@@ -371,13 +375,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     activeTab !== 'home' ||
     navHistory.length > 0;
 
-  // Listen to browser / device back navigation
+  // Listen to browser / device / Android hardware back navigation
   useEffect(() => {
     const handlePopState = () => {
       goBack(true);
     };
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+
+    // Capacitor native Android hardware back button handler
+    let backButtonListener: any = null;
+    try {
+      CapApp.addListener('backButton', ({ canGoBack: capCanGoBack }) => {
+        if (activeModal !== null || viewingPlayer !== null || (activeTab === 'admin' && activeAdminTab !== 'DASHBOARD') || activeTab !== 'home' || navHistory.length > 0) {
+          goBack();
+        } else if (!capCanGoBack) {
+          CapApp.exitApp();
+        }
+      }).then((handle) => {
+        backButtonListener = handle;
+      });
+
+      // Configure status bar for gaming dark UI
+      StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
+      StatusBar.setBackgroundColor({ color: '#000000' }).catch(() => {});
+    } catch (_) {}
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (backButtonListener && typeof backButtonListener.remove === 'function') {
+        backButtonListener.remove();
+      }
+    };
   }, [activeTab, activeModal, viewingPlayer, activeAdminTab, navHistory]);
 
   // Sync with service
