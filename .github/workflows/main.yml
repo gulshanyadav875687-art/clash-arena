@@ -20,12 +20,25 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Make Gradle executable
-        run: chmod +x android/gradlew
+      - name: Check Android project
+        run: |
+          echo "Repository contents:"
+          ls -la
+          echo "Android directory:"
+          ls -la android || true
+
+      - name: Generate Gradle wrapper if missing
+        working-directory: android
+        run: |
+          if [ ! -f gradlew ]; then
+            echo "gradlew is missing. Generating Gradle wrapper..."
+            gradle wrapper
+          fi
+          chmod +x gradlew
 
       - name: Build APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
